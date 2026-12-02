@@ -1,0 +1,66 @@
+# Hourly: scrape the masjids that are due, commit changed JSON, and publish public/ to GitHub Pages.
+# When nothing is due, scrape.mjs prints "nothing due", nothing is committed and Pages is not
+# redeployed, so the run ends in seconds.
+name: scrape
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # every hour at :07 (GitHub may start it a few minutes late)
+  workflow_dispatch: {}   # the "Run workflow" button, for a manual run
+
+permissions:
+  contents: write   # commit public/ and state.json
+  pages: write      # deploy to Pages
+  id-token: write   # required by deploy-pages
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'   # recent tzdata: Alberta is UTC-6 all year from 2026
+      - name: Test
+        run: node --test test/*.test.mjs
+      - name: Scrape
+        run: node scrape.mjs
+      - name: Commit changed data
+        id: commit
+        run: |
+          git add public state.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "times: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --quiet
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: scrape
+    if: needs.scrape.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the commit the scrape job just pushed
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

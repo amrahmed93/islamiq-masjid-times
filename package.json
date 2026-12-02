@@ -1,0 +1,13 @@
+{
+  "name": "islamiq-masjid-times",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scrapes masjid iqamah times into small public JSON files for the IslamIQ Spark app.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {}
+}

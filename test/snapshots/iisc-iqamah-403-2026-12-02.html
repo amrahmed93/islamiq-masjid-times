@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <title>Checking Your Request</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --ink: #000;
+      --ink-soft: #333;
+      --bg: #fff;
+      --line: #e3e3e3;
+      --pad-inline: clamp(20px, 6vw, 96px);
+      --pad-block: clamp(28px, 7vh, 80px);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    #root {
+      align-items: center;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: var(--pad-block) var(--pad-inline);
+    }
+
+    @media (max-width: 899px) and (min-height: 700px) {
+      #root { align-items: flex-start; padding-block-start: clamp(28px, 22vh, 200px); }
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 5vw, 72px);
+      margin-inline: auto;
+      max-width: 1440px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .page { align-items: center; flex-direction: row; }
+    }
+
+    .content { flex: 1 1 auto; min-width: 0; }
+
+    .eyebrow {
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+
+    .subject {
+      align-items: center;
+      display: flex;
+      font-size: clamp(1.75rem, 7vw, 4.5rem);
+      gap: 0.22em;
+      margin: clamp(14px, 2.6vh, 30px) 0;
+      min-width: 0;
+    }
+
+    .subject.wrapped { align-items: flex-start; }
+
+    .favicon {
+      border-radius: 0.12em;
+      flex: none;
+      height: 0.78em;
+      max-height: 48px;
+      max-width: 48px;
+      min-height: 18px;
+      min-width: 18px;
+      object-fit: contain;
+      width: 0.78em;
+    }
+
+    .subject.wrapped .favicon { margin-top: 0.12em; }
+
+    .domain {
+      flex: 1 1 0%;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .domain.wrap { overflow-wrap: anywhere; white-space: normal; }
+
+    .code {
+      font-size: clamp(4.5rem, 40vw, 16rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      margin: clamp(8px, 1.5vh, 20px) 0 clamp(16px, 3vh, 36px) -0.04em;
+    }
+
+    .code.wide { font-size: clamp(3.5rem, 30vw, 12rem); }
+
+    .desc {
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      line-height: 1.4;
+      margin: 0;
+      max-width: 34ch;
+      text-wrap: pretty;
+    }
+
+    .widget { margin-top: clamp(20px, 3.5vh, 40px); min-height: 65px; min-width: min(300px, 100%); }
+
+    .cfErrorBox {
+      color: var(--ink-soft);
+      font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+      line-height: 1.5;
+      margin-top: clamp(18px, 3vh, 36px);
+      max-width: 60ch;
+      opacity: 0;
+      overflow-wrap: anywhere;
+      transition: opacity 0.15s ease-in;
+      user-select: none;
+    }
+
+    .cfErrorBox.revealed { opacity: 1; user-select: text; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cfErrorBox { transition: none; }
+    }
+
+    .spinner {
+      animation: spin 0.8s linear infinite;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      border-top-color: var(--ink);
+      height: 22px;
+      margin: clamp(16px, 3vh, 32px) 0 0;
+      width: 22px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation-duration: 2.4s; }
+    }
+
+    .art { margin-inline: auto; max-width: 300px; width: 100%; }
+    .art svg { display: block; height: auto; width: 100%; }
+
+    @media (min-width: 900px) {
+      .art { flex: 0 1 38%; margin-inline: 0; max-width: 440px; }
+    }
+
+    @media (max-height: 560px) and (max-width: 899px) {
+      .art { display: none; }
+    }
+
+  </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+  <div id="root">
+    <div class="page" data-hook="error-app">
+      <div class="content" data-hook="error-layout">
+        <p class="eyebrow">CHECKING YOUR REQUEST</p>
+        <div class="subject">
+          <img class="favicon" id="favicon" alt="" hidden>
+          <span class="domain" id="domain"></span>
+        </div>
+        <p class="desc" data-hook="error-description">Please wait while we verify your request.<br>This will only take a moment.</p>
+        <div class="widget"><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'b',cH: 't9cdKniI5zSsEJfORQkpKq8KTbHAwAKSg3mP2m._9HQ-1796239004-1.2.1.1-Pj.bJv3V0DNzIDT.sSUWaVdLZBKILff5AEtBum6q21tb6i6pavnwp_JZJYewbHDF',cITimeS: '1796239004',cRay: 'a63caaf48fc82c5d',cTplC:1,cTplO:1,cTplV:5,cType: 'managed',cUPMDTk:"/iqamah?__cf_chl_tk=GJP0_I0ACIaDn3naH9vsqvLmXkwAEI2z4IMy_ddXE3U-1796239004-1.0.1.1-o_6AlmkoXBls61R9pujoeAH29cCIeAJATxrkeuGhbEM",cvId: '3',cZone: 'www.iisc.ca',fa:"/iqamah?__cf_chl_f_tk=GJP0_I0ACIaDn3naH9vsqvLmXkwAEI2z4IMy_ddXE3U-1796239004-1.0.1.1-o_6AlmkoXBls61R9pujoeAH29cCIeAJATxrkeuGhbEM",md: 'Ru7HeYiFxVrICqkccLcIC9StVLUaX_Lom.BIpeaZIoA-1796239004-1.2.1.1-zZsLWTKQKnzLROjjbsPgPFug1NWaEEUUjlCxgZrxaYPPJ9h8nKPPN.H9.vQ9iimrDk4v.S7rijAcdhKyikQo8_5.BCnDi9mnBfAtzJDurJDwtKKvXto8TVdYWg6iKEmJZE_3OSuUMi7qKBRZjObkIq15yGh5l93odLYZg1iJbLEwGMEcm6vOi_d5B0UynAaIqpiujjeKHFABGWp1K20RRZRIerJ70aKnigoWntFHcXE9LTQb.pDbS0LVb5UUrkP98sg.7LXwQS71u_w539oSjBQ6brfNxNrKFnTWUMGRa2IFhxSo1pfIVJxLL1YklS35ZRHSgvnuDYZZQGTwyp9KdHF2WbEJ6dgX5FTqB705s62LnVCH.noH0q66kFsfhfLmrglKNoZ3mpiUzpXDwLOQpu4HousS5xQ4AycPoS0A13KmCeMqH3smmKeBfXxuPSaLMVrdqAJ90SvX59FqUnJ8FgbIsI2YW2.6GEY2HgDD63rVDKkgN.dUg4HBrmOhXntQVAUsX4XKJg_i72JC7s3IfPZz_jU_e9o6BzY_nvYGmiGttinnPtg.n_BnOu46aidtU5mBOQdJ4LmXmSUtpE4Y4DPV4uB_H2sYpc7NAXUpkdxPdSwGZD2v27vFAxHJT4g1QmI.1Fyr_ZPwUYNOKpyfe5QQYnBDkXGBe5kdes8LYVmcjOWxm7VvVxoscaIu.Hy0JsdvPwgREtWngJ1vEtlbsX0fp53DxppVCK8fFbvfy9DWfesitAzJ809NDj6w8DLlPS8xaAWzv6jrnzc9ToP3U.UoqIEHw5SZy0kQoPEp5VlglZ45hGVl.QhzWBHJHwLHIPaceZNkZv_1Y_A87T_ivmmJ_wYTW93Tp7zMPbQwiJHNtY40waBdfmlZsfdG4HlT6FYTBBMFFW3roigqUiAK1uwzPel_SweaYetywT.5rAi7KBA2i7XNEFot.z.b5olL0pyJ8IdwCdBXD2e5MWGN3w',mdrd: '',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a63caaf48fc82c5d';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/iqamah?__cf_chl_rt_tk=GJP0_I0ACIaDn3naH9vsqvLmXkwAEI2z4IMy_ddXE3U-1796239004-1.0.1.1-o_6AlmkoXBls61R9pujoeAH29cCIeAJATxrkeuGhbEM"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var MIN_SIZE = 22;
+      var subject = document.querySelector('.subject');
+      var domain = document.getElementById('domain');
+      var favicon = document.getElementById('favicon');
+
+      var hostname = window.location.hostname;
+      var labels = hostname.split('.');
+
+      function render(withHints) {
+        if (!withHints) {
+          domain.textContent = hostname;
+          return;
+        }
+        domain.textContent = '';
+        labels.forEach(function (label, i) {
+          if (i > 0) {
+            domain.appendChild(document.createElement('wbr'));
+            domain.appendChild(document.createTextNode('.'));
+          }
+          domain.appendChild(document.createTextNode(label));
+        });
+      }
+
+      function textWidth() {
+        var range = document.createRange();
+        range.selectNodeContents(domain);
+        return range.getBoundingClientRect().width;
+      }
+
+      function fit() {
+        domain.classList.remove('wrap');
+        subject.classList.remove('wrapped');
+        subject.style.fontSize = '';
+        render(false);
+
+        var size = parseFloat(window.getComputedStyle(subject).fontSize);
+        var guard = 0;
+        while (textWidth() > domain.clientWidth && size > MIN_SIZE && guard++ < 60) {
+          size = Math.max(MIN_SIZE, size * 0.94);
+          subject.style.fontSize = size + 'px';
+        }
+
+        if (textWidth() > domain.clientWidth) {
+          domain.classList.add('wrap');
+          subject.classList.add('wrapped');
+          render(true);
+        }
+      }
+
+      fit();
+
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+
+      favicon.onload = function () {
+        if (this.naturalWidth > 0 && this.naturalHeight > 0) this.hidden = false;
+        else this.remove();
+        fit();
+      };
+      favicon.onerror = function () { this.remove(); fit(); };
+      favicon.src = window.location.origin + '/favicon.ico';
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "note": "One entry per masjid. updateWeekday: null = check once a day; a weekday name (\"wednesday\") = from that day's start, try hourly until the new week's times are in, then wait a week. enabled: false keeps a masjid out of index.json (the app never sees it); disabledReason says why. pages: the URLs the parser reads (fetched at most once an hour, robots.txt respected).",
+  "masjids": [
+    {
+      "id": "maryam-masjid",
+      "name": "Maryam Masjid",
+      "city": "Calgary",
+      "enabled": true,
+      "url": "https://www.ianwc.ca/",
+      "pages": { "home": "https://www.ianwc.ca/", "jumuah": "https://www.ianwc.ca/jumaa-prayer/" },
+      "parser": "ianwc",
+      "parserOptions": { "jumuahHeading": "Maryam Masjid" },
+      "requireJumuah": true,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "akram-jomaa",
+      "name": "Akram Jomaa Islamic Centre",
+      "city": "Calgary",
+      "enabled": true,
+      "url": "https://www.akramjomaa.com/",
+      "via": ["https://the-masjid-app.vercel.app/129172/prayers"],
+      "pages": { "home": "https://the-masjid-app.vercel.app/129172/prayers" },
+      "parser": "themasjidapp",
+      "requireJumuah": true,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "ranchlands-musallah",
+      "name": "Ranchlands Musallah (NorthWest Islamic Center)",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "Temporarily closed for renovation (owner, S14). Same IANWC page as Maryam Masjid; to re-enable, set enabled true (its Jumu'ah times are under this heading on /jumaa-prayer/).",
+      "url": "https://www.ianwc.ca/",
+      "pages": { "home": "https://www.ianwc.ca/", "jumuah": "https://www.ianwc.ca/jumaa-prayer/" },
+      "parser": "ianwc",
+      "parserOptions": { "jumuahHeading": "NorthWest Islamic Center (Ranchland)" },
+      "requireJumuah": true,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "cic-sw",
+      "name": "Calgary Islamic Centre SW",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "The page has no times in its HTML; they load in the browser from Masjidal. The owner is asking CIC SW or Masjidal whether a script may read that feed (S14). A later session adds a parser against a real response.",
+      "url": "https://cicsw.ca/",
+      "pages": {},
+      "parser": null,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "iisc-ne",
+      "name": "IISC NE",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "iisc.ca answers automated requests (even robots.txt) with a 403 bot check (S14). Waiting for a feed, another timetable link or permission from IISC. One parser will serve all four IISC masjids; they differ mainly in Jumu'ah.",
+      "url": "https://www.iisc.ca/iqamah",
+      "pages": {},
+      "parser": null,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "iisc-downtown",
+      "name": "IISC Downtown",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "See iisc-ne.",
+      "url": "https://www.iisc.ca/iqamah",
+      "pages": {},
+      "parser": null,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "iisc-se",
+      "name": "IISC SE",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "See iisc-ne.",
+      "url": "https://www.iisc.ca/iqamah",
+      "pages": {},
+      "parser": null,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "id": "iisc-sw",
+      "name": "IISC SW",
+      "city": "Calgary",
+      "enabled": false,
+      "disabledReason": "See iisc-ne.",
+      "url": "https://www.iisc.ca/iqamah",
+      "pages": {},
+      "parser": null,
+      "updateWeekday": null,
+      "timeZone": "America/Edmonton"
+    }
+  ]
+}

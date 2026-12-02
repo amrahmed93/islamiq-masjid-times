@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "masjids": [
+    {
+      "id": "maryam-masjid",
+      "name": "Maryam Masjid",
+      "city": "Calgary",
+      "file": "maryam-masjid.json"
+    },
+    {
+      "id": "akram-jomaa",
+      "name": "Akram Jomaa Islamic Centre",
+      "city": "Calgary",
+      "file": "akram-jomaa.json"
+    }
+  ]
+}

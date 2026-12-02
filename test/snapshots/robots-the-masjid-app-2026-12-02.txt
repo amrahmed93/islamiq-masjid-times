@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /*/admin/*
+Disallow: /dashboard
+Disallow: /email
+Disallow: /password
+
+Sitemap: https://themasjidapp.org/sitemap.xml

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "maryam-masjid",
+  "name": "Maryam Masjid",
+  "city": "Calgary",
+  "source": "https://www.ianwc.ca/",
+  "status": "ok",
+  "checkedAt": "2026-12-02T19:16:44.000Z",
+  "acceptedAt": "2026-12-02T19:16:44.000Z",
+  "weekOf": null,
+  "iqamah": {
+    "fajr": "08:00",
+    "dhuhr": "14:00",
+    "asr": "16:00",
+    "maghrib": "+10",
+    "isha": "20:00"
+  },
+  "byDate": {
+    "2026-12-02": {
+      "fajr": "08:00",
+      "dhuhr": "14:00",
+      "asr": "16:00",
+      "maghrib": "+10",
+      "isha": "20:00"
+    },
+    "2026-12-03": {
+      "fajr": "08:00",
+      "dhuhr": "14:00",
+      "asr": "16:00",
+      "maghrib": "+10",
+      "isha": "20:00"
+    }
+  },
+  "jumuah": [
+    "12:15",
+    "13:00",
+    "13:45"
+  ],
+  "taraweeh": null,
+  "ramadanStart": null,
+  "eidAlFitr": null,
+  "eidAlAdha": null
+}
