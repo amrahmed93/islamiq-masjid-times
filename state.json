@@ -1,14 +1,14 @@
 {
   "maryam-masjid": {
-    "lastAttemptAt": "2026-12-30T06:03:35.796Z",
-    "lastSuccessAt": "2026-12-30T06:03:35.796Z",
+    "lastAttemptAt": "2026-12-31T10:37:44.317Z",
+    "lastSuccessAt": "2026-12-31T10:37:44.317Z",
     "lastHash": "519ce4c003d39863",
     "lastResult": "success"
   },
   "akram-jomaa": {
-    "lastAttemptAt": "2026-12-30T06:03:35.796Z",
-    "lastSuccessAt": "2026-12-30T06:03:35.796Z",
-    "lastHash": "4a36913dace7e951",
+    "lastAttemptAt": "2026-12-31T10:37:44.317Z",
+    "lastSuccessAt": "2026-12-31T10:37:44.317Z",
+    "lastHash": "01bb684f776c24da",
     "lastResult": "success"
   }
 }
