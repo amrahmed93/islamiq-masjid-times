@@ -5,24 +5,17 @@
   "city": "Calgary",
   "source": "https://www.akramjomaa.com/",
   "status": "ok",
-  "checkedAt": "2026-12-31T10:37:44.317Z",
-  "acceptedAt": "2026-12-31T10:37:44.317Z",
+  "checkedAt": "2027-01-01T08:06:03.070Z",
+  "acceptedAt": "2027-01-01T08:06:03.070Z",
   "weekOf": null,
   "iqamah": {
     "fajr": "08:15",
     "dhuhr": "14:00",
     "asr": "15:45",
-    "maghrib": "17:51",
+    "maghrib": "17:52",
     "isha": "19:30"
   },
   "byDate": {
-    "2026-12-30": {
-      "fajr": "08:15",
-      "dhuhr": "14:00",
-      "asr": "15:45",
-      "maghrib": "17:49",
-      "isha": "19:30"
-    },
     "2026-12-31": {
       "fajr": "08:15",
       "dhuhr": "14:00",
@@ -127,6 +120,13 @@
       "asr": "16:00",
       "maghrib": "18:09",
       "isha": "19:39"
+    },
+    "2027-01-15": {
+      "fajr": "08:13",
+      "dhuhr": "14:00",
+      "asr": "16:00",
+      "maghrib": "18:10",
+      "isha": "19:40"
     }
   },
   "jumuah": [
